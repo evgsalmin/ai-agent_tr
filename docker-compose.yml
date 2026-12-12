@@ -1,0 +1,32 @@
+services:
+  telemt:
+    image: whn0thacked/telemt-docker:latest
+    container_name: telemt
+    restart: unless-stopped
+    volumes:
+      - ./config:/etc/telemt
+      - ./site:/srv/site:ro
+    networks:
+      - proxy_net
+
+  caddy:
+    image: caddy:alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - telemt
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    driver: bridge
+
+volumes:
+  caddy_data:

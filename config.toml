@@ -1,0 +1,34 @@
+[general]
+use_middle_proxy = false
+log_level = "normal"
+
+[general.modes]
+classic = false
+secure = false
+tls = false
+
+[general.links]
+show = ["*"]
+
+# Внутренний listener для WEB-режима
+[[server.listeners]]
+ip = "0.0.0.0"
+port = 8080
+transport = "web"
+
+[access.users]
+webuser = "ВАШ_СЕКРЕТ_32_СИМВОЛА"
+
+# Настройка виртуального хоста для WEB Proxy
+[[web.vhosts]]
+host = "proxy.example.com"
+public_addr = "ВАШ_IP_VPS:443" # Обязательно укажите реальный IPv4 сервера
+
+# Куда отправлять обычных посетителей (сайт-прикрытие)
+[web.vhosts.decoy]
+mode = "static_dir"
+path = "/srv/site"
+
+[[web.vhosts.profiles]]
+user = "webuser"
+secret_mode = "dd"
